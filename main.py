@@ -163,6 +163,10 @@ def rank(snapshot):
     """Return the ranked list of game ids for one snapshot."""
     games = snapshot.get("games", [])
     drift = platform_drift(games)
+    # Week-kind gate: the platform's drift sets the listing bar. In a
+    # down-drift week almost nothing breaks out, so the bar is raised sharply
+    # (an empty list is the right answer there); in a strongly up-drift
+    # (viral) week the bar is lowered so up to 10 picks are listed.
     if drift < -0.005:
         threshold, proj_min = BASE_THRESHOLD * 2.0, BASE_PROJ_MIN * 1.5
     elif drift < 0.01:
